@@ -1,1 +1,119 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAYNEX AI</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #050608;
+      color: #eef6ff;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #162436;
+      color: #00d4ff;
+      font-size: 21px;
+      font-weight: bold;
+    }
+    #chat {
+      height: calc(100dvh - 145px);
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .message {
+      padding: 12px 15px;
+      margin: 12px 0;
+      border-radius: 15px;
+      max-width: 85%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .user {
+      background: #082334;
+      margin-left: auto;
+    }
+    .ai {
+      background: #101827;
+      border: 1px solid #162436;
+    }
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      background: #050608;
+      border-top: 1px solid #162436;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #162436;
+      background: #0b0f17;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+    button {
+      background: #00d4ff;
+      color: #001018;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>TAYNEX AI</header>
+  <main id="chat">
+    <div class="message ai">
+      Welcome to TAYNEX AI.
+      Your smart digital assistant.
+    </div>
+  </main>
+  <footer>
+    <input id="prompt" placeholder="Message TAYNEX AI...">
+    <button id="send">Send</button>
+  </footer>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
+
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("prompt");
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      const bubble = document.createElement("div");
+      bubble.className = "message user";
+      bubble.textContent = text;
+      chat.appendChild(bubble);
+
+      input.value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    document.getElementById("send")
+      .addEventListener("click", sendMessage);
+
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>
